@@ -9,3 +9,6 @@
 .vscode/
 .DS_Store
 sourcemap.json
+
+# Python
+__pycache__/

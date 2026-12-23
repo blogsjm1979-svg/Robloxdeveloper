@@ -13,6 +13,7 @@ The plugin itself is a placeholder until we pick which plugin to build. It adds 
 | `tests/run.luau` | Tests for `src/Core`, run with Lune. |
 | `default.project.json` | Rojo project file. Turns `src` into one plugin file. |
 | `rokit.toml` | Versions of the command-line tools used here. |
+| `tools/research/` | Roblox niche research: data collector, scoring and the Dec 23, 2026 snapshot. See its README. |
 | `.github/workflows/ci.yml` | On every push: format check, lint, tests, and a built plugin file you can download. |
 
 ## Tools
