@@ -1,0 +1,11 @@
+# Build output
+/build/
+*.rbxm
+*.rbxmx
+*.rbxl
+*.rbxlx
+
+# Editor and OS files
+.vscode/
+.DS_Store
+sourcemap.json
