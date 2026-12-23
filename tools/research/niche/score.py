@@ -319,6 +319,29 @@ def game_title_themes(charts, games, now, days=90):
 GAME_STOP = set("the and for with upd update new xmas christmas winter event beta early access".split())
 
 
+def top_earning_age_bands(charts, games, now, bands=((1, 10), (11, 50), (51, 100), (101, 200), (201, 10**6))):
+    """Median players online and count of new games per band of Top Earning ranks."""
+    te = [r for r in charts if r["sort_slug"] == "top-earning" and r["device"] == "computer"]
+    rows = []
+    for lo, hi in bands:
+        sel = [r for r in te if lo <= int(r["rank"]) <= hi and r["universe_id"] in games]
+        if not sel:
+            continue
+        g = [games[r["universe_id"]] for r in sel]
+        new = sum(
+            1 for x in g if (c := parse_date(x.get("created", ""))) and (now - c).days <= NEW_GAME_DAYS
+        )
+        rows.append(
+            {
+                "ranks": f"{lo}-{max(int(r['rank']) for r in sel)}",
+                "games": len(sel),
+                "median_players_online": median([x.get("playing") for x in g]),
+                "created_last_365_days": new,
+            }
+        )
+    return rows
+
+
 # ---- avatar items ----------------------------------------------------------
 
 STOP = set(
@@ -440,6 +463,7 @@ def run(snap: str):
     g1, _, _ = game_niches(charts, games, now, level=1)
     av, themes = avatar_niches(catalog, now)
     gthemes, n_new_te, n_old_te = game_title_themes(charts, games, now)
+    write_csv(os.path.join(out, "top_earning_age_bands.csv"), top_earning_age_bands(charts, games, now))
     write_csv(os.path.join(out, "game_title_themes_new_top_earners.csv"), gthemes)
     pl = store_niches(store)
 
