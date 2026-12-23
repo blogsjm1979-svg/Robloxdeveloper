@@ -24,7 +24,7 @@ local widgetInfo = DockWidgetPluginGuiInfo.new(
 	160
 )
 
-local widget = plugin:CreateDockWidgetPluginGui("StudioPluginMain", widgetInfo)
+local widget = plugin:CreateDockWidgetPluginGuiAsync("StudioPluginMain", widgetInfo)
 widget.Title = PLUGIN_NAME
 
 local label = Instance.new("TextLabel")
